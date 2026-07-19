@@ -14,6 +14,30 @@ import {
 import { cancelOrder, reorderItems } from "@/app/order/[orderNumber]/actions";
 import type { OrderStatus } from "@/types/database";
 
+async function copyToClipboard(text: string): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    // Clipboard API can throw (e.g. the document isn't focused) — fall back
+    // to the legacy execCommand approach via a temporary offscreen textarea.
+    try {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(textarea);
+      return ok;
+    } catch {
+      return false;
+    }
+  }
+}
+
 export function OrderActions({
   orderId,
   orderNumber,
@@ -31,9 +55,14 @@ export function OrderActions({
   const [isPending, startTransition] = useTransition();
 
   async function handleCopy() {
-    await navigator.clipboard.writeText(orderNumber);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    const ok = await copyToClipboard(orderNumber);
+    if (ok) {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } else {
+      setMessage(`Could not copy automatically — your order ID is ${orderNumber}.`);
+      setTimeout(() => setMessage(null), 4000);
+    }
   }
 
   async function handleShare() {
@@ -44,11 +73,12 @@ export function OrderActions({
       } catch {
         // user cancelled the share sheet — no action needed
       }
-    } else {
-      await navigator.clipboard.writeText(url);
-      setMessage("Link copied to clipboard.");
-      setTimeout(() => setMessage(null), 2500);
+      return;
     }
+
+    const ok = await copyToClipboard(url);
+    setMessage(ok ? "Link copied to clipboard." : "Could not copy the link automatically.");
+    setTimeout(() => setMessage(null), 2500);
   }
 
   function handlePrint() {

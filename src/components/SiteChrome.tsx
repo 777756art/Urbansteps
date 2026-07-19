@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { AnnouncementBar } from "./AnnouncementBar";
 
 export function SiteChrome({
   header,
@@ -17,6 +18,7 @@ export function SiteChrome({
   return (
     <>
       {header}
+      {!isAdmin && <AnnouncementBar />}
       <main className="flex-1">{children}</main>
       {!isAdmin && footer}
     </>
