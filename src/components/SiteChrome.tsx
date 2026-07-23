@@ -17,7 +17,7 @@ export function SiteChrome({
 
   return (
     <>
-      {header}
+      {!isAdmin && header}
       {!isAdmin && <AnnouncementBar />}
       <main className="flex-1">{children}</main>
       {!isAdmin && footer}

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { OrderStatusBadge } from "@/components/ui/StatusBadge";
 import type { Order, Profile } from "@/types";
 
 export default async function AdminCustomerDetailPage({
@@ -60,9 +61,9 @@ export default async function AdminCustomerDetailPage({
                   <p className="font-medium text-brand-black">{order.order_number}</p>
                   <p className="text-neutral-500">{new Date(order.created_at).toLocaleDateString("en-IN")}</p>
                 </div>
-                <div className="text-right">
+                <div className="flex flex-col items-end gap-1">
                   <p className="font-medium text-brand-black">₹{Number(order.total_amount).toFixed(2)}</p>
-                  <p className="capitalize text-neutral-500">{order.status}</p>
+                  <OrderStatusBadge status={order.status} />
                 </div>
               </Link>
             ))}

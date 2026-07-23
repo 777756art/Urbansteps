@@ -7,6 +7,7 @@ import { Search, Star, X } from "lucide-react";
 import type { Review } from "@/types";
 import type { ReviewStatus } from "@/types/database";
 import { approveReview, deleteReview } from "@/app/admin/(protected)/reviews/actions";
+import { Card } from "@/components/ui/Card";
 
 function Stars({ rating }: { rating: number }) {
   return (
@@ -74,7 +75,7 @@ export function ReviewsTable({ reviews }: { reviews: Review[] }) {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex flex-col gap-3 rounded-2xl bg-white p-4 shadow-sm sm:flex-row sm:items-center">
+      <Card className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center">
         <div className="relative flex-1">
           <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400" />
           <input
@@ -107,9 +108,9 @@ export function ReviewsTable({ reviews }: { reviews: Review[] }) {
           <option value="approved">Approved</option>
           <option value="pending">Pending</option>
         </select>
-      </div>
+      </Card>
 
-      <div className="overflow-x-auto rounded-2xl bg-white shadow-sm">
+      <Card className="overflow-x-auto">
         <table className="w-full min-w-[800px] text-sm">
           <thead>
             <tr className="border-b border-neutral-100 text-left text-xs uppercase tracking-wide text-neutral-500">
@@ -185,7 +186,7 @@ export function ReviewsTable({ reviews }: { reviews: Review[] }) {
         {filtered.length === 0 && (
           <p className="px-4 py-10 text-center text-sm text-neutral-500">No reviews available.</p>
         )}
-      </div>
+      </Card>
 
       <AnimatePresence>
         {selected && (

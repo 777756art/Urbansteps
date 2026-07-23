@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
+import { Card } from "@/components/ui/Card";
+import { PageHeader } from "@/components/ui/PageHeader";
 import type { CustomerProfile } from "@/types";
 
 export default async function AdminCustomersPage() {
@@ -14,9 +16,9 @@ export default async function AdminCustomersPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="text-2xl font-semibold text-brand-black">Customers</h1>
+      <PageHeader title="Customers" subtitle={`${list.length} customer${list.length === 1 ? "" : "s"}`} />
 
-      <div className="overflow-x-auto rounded-2xl bg-white shadow-sm">
+      <Card className="overflow-x-auto">
         <table className="w-full min-w-[640px] text-sm">
           <thead>
             <tr className="border-b border-neutral-100 text-left text-xs uppercase tracking-wide text-neutral-500">
@@ -49,7 +51,7 @@ export default async function AdminCustomersPage() {
         {list.length === 0 && (
           <p className="px-4 py-10 text-center text-sm text-neutral-500">No customers yet.</p>
         )}
-      </div>
+      </Card>
     </div>
   );
 }

@@ -28,7 +28,7 @@ export default async function AdminLayout({
   }
 
   return (
-    <div className="min-h-screen bg-neutral-50">
+    <div className="min-h-screen bg-gradient-to-b from-brand-gray/40 via-neutral-50 to-neutral-50">
       <AdminSidebar />
       <div className="lg:pl-64">
         <AdminTopbar

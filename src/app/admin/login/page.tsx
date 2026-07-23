@@ -88,6 +88,12 @@ function AdminLoginForm() {
           />
         </label>
 
+        <div className="flex justify-end">
+          <a href="/forgot-password" className="text-xs font-medium text-brand-blue hover:underline">
+            Forgot password?
+          </a>
+        </div>
+
         {error && <p className="text-sm text-red-600">{error}</p>}
 
         <button

@@ -5,12 +5,14 @@ import Image from "next/image";
 import Link from "next/link";
 import type { AdminProduct } from "@/types";
 import { deleteProduct } from "@/app/admin/(protected)/products/actions";
+import { Card } from "@/components/ui/Card";
+import { Badge } from "@/components/ui/StatusBadge";
 
 export function ProductList({ products }: { products: AdminProduct[] }) {
   const [isPending, startTransition] = useTransition();
 
   return (
-    <div className="overflow-x-auto rounded-2xl bg-white shadow-sm">
+    <Card className="overflow-x-auto">
       <table className="w-full min-w-[760px] text-sm">
         <thead>
           <tr className="border-b border-neutral-100 text-left text-xs uppercase tracking-wide text-neutral-500">
@@ -43,15 +45,7 @@ export function ProductList({ products }: { products: AdminProduct[] }) {
                 </td>
                 <td className="px-4 py-3 text-neutral-600">{product.stock_quantity}</td>
                 <td className="px-4 py-3">
-                  <span
-                    className={`rounded-full px-2.5 py-1 text-xs font-medium ${
-                      product.is_active
-                        ? "bg-green-100 text-green-700"
-                        : "bg-neutral-200 text-neutral-600"
-                    }`}
-                  >
-                    {product.is_active ? "Active" : "Inactive"}
-                  </span>
+                  <Badge tone={product.is_active ? "green" : "neutral"} label={product.is_active ? "Active" : "Inactive"} />
                 </td>
                 <td className="px-4 py-3">
                   <div className="flex items-center gap-3 whitespace-nowrap">
@@ -84,6 +78,6 @@ export function ProductList({ products }: { products: AdminProduct[] }) {
       {products.length === 0 && (
         <p className="px-4 py-10 text-center text-sm text-neutral-500">No products available.</p>
       )}
-    </div>
+    </Card>
   );
 }
